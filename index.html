@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENT HORIZON LAB – The Black Hole Universe</title>
+    <meta name="description"
+        content="A cinematic, interactive lab where students explore black holes and the universe in 3D, 360°, and game form." />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+    <canvas id="universeCanvas" aria-hidden="true"></canvas>
+    <canvas id="gameCanvas" class="game-canvas" aria-hidden="true"></canvas>
+
+    <nav class="top-nav">
+        <div class="logo" role="button" tabindex="0" data-action="goHome" aria-label="Go to top">
+            ⚫ EVENT HORIZON LAB
+        </div>
+
+        <div class="nav-center">
+            <button class="pill active" data-mode="lab" aria-pressed="true">3D Black Hole Lab</button>
+            <button class="pill" data-mode="sky" aria-pressed="false">360° Space View</button>
+            <button class="pill" data-mode="journey" aria-pressed="false">Journey</button>
+            <button class="pill" data-mode="game" aria-pressed="false">Escape Game</button>
+        </div>
+
+        <div class="control-buttons">
+            <button class="control-btn" id="soundToggle" type="button">🔊 Sound OFF</button>
+            <button class="control-btn" id="lookToggle" type="button">🧭 Explore 360°</button>
+            <button class="control-btn" id="askToggle" type="button">✨ Ask the Universe</button>
+        </div>
+    </nav>
+
+    <div class="hud">
+        <div class="info-label" id="infoLabel">
+            <h3>Mission Guide</h3>
+            <p>Scroll or drag to fly through space. Click glowing parts of the black hole to learn what they mean.</p>
+        </div>
+
+        <div class="data-panel" id="dataPanel">
+            <h4>Real Black Hole Data</h4>
+            <div class="data-item">
+                <span class="data-label">Sagittarius A* mass:</span>
+                <span class="data-value" id="sagAMass">—</span>
+            </div>
+            <div class="data-item">
+                <span class="data-label">Schwarzschild radius:</span>
+                <span class="data-value" id="schwarzRadius">—</span>
+            </div>
+            <div class="data-item">
+                <span class="data-label">M87* mass:</span>
+                <span class="data-value" id="m87Mass">—</span>
+            </div>
+            <div class="data-item">
+                <span class="data-label">Event-horizon scale:</span>
+                <span class="data-value" id="horizonDiam">—</span>
+            </div>
+            <div class="data-item">
+                <span class="data-label">Distance (Sgr A*):</span>
+                <span class="data-value" id="distance">—</span>
+            </div>
+            <div class="data-item">
+                <span class="data-label">Escape velocity:</span>
+                <span class="data-value" id="escapeVel">—</span>
+            </div>
+        </div>
+
+        <div class="sky-overlay" id="skyOverlay" hidden>
+            <div class="sky-topbar">
+                <span class="badge">Add 3D Constellations</span>
+                <button class="pill small" id="setTimeBtn" type="button">Tap to set time</button>
+            </div>
+            <div class="sky-bottombar">
+                <div class="compass" aria-label="Compass">
+                    <span class="compass-letter">N</span>
+                    <span class="compass-tick"></span>
+                </div>
+                <div class="sky-time" id="skyTime">Local time</div>
+            </div>
+        </div>
+
+        <div class="game-overlay" id="gameOverlay" hidden>
+            <div class="game-topbar">
+                <div class="badge">Photon Runner</div>
+                <div class="game-stats">
+                    <div class="stat"><span class="k">Score</span> <span class="v" id="gameScore">0</span></div>
+                    <div class="stat"><span class="k">Streak</span> <span class="v" id="gameStreak">0</span></div>
+                    <div class="stat"><span class="k">Shield</span> <span class="v" id="gameShield">0</span></div>
+                </div>
+                <button class="pill small" id="gameStartBtn" type="button">Start</button>
+            </div>
+            <div class="game-hint" id="gameHint">Use <b>A/D</b> or <b>←/→</b> to steer. Collect energy stars and avoid
+                the event horizon and asteroids.</div>
+        </div>
+    </div>
+
+    <main class="content" id="content">
+        <header class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-kicker">Interactive mission • NASA-style visuals</div>
+                <h1>EVENT HORIZON LAB</h1>
+                <p>Start in deep space, fly toward a spinning black hole, look around in 360°, ask a space AI questions,
+                    and play a gravity game made for students and kids.</p>
+                <div class="hero-actions">
+                    <button class="cta-button" type="button" data-action="beginJourney">Begin the Journey</button>
+                    <button class="ghost-button" type="button" data-action="openAsk">Ask the Universe</button>
+                </div>
+            </div>
+        </header>
+
+        <section id="lab" data-section="lab">
+            <div class="section-content">
+                <div class="section-text">
+                    <h2>3D Black Hole Lab</h2>
+                    <p>Use your mouse or touch to orbit all the way around the black hole. Zoom in to see the event
+                        horizon, photon sphere, accretion disk, and jets. Click glowing markers to reveal explanations.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Event horizon, accretion disk, photon sphere, and jets rendered in Three.js</li>
+                        <li>Camera rotation, zoom, and smooth cinematic entry animation</li>
+                        <li>Real black hole data panel (Sagittarius A*, M87*)</li>
+                        <li>Perfect for classrooms, planetarium-style demos, and science fairs</li>
+                    </ul>
+                </div>
+                <div class="section-visual">
+                    <div class="visual-item">◉</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey" data-section="journey">
+            <div style="width: 100%;">
+                <h2 class="center-title">Journey Into a Black Hole</h2>
+                <div class="interactive-section journey-timeline">
+                    <div class="journey-step" data-step="universe">
+                        <h3>1. Universe</h3>
+                        <p>We start in the large-scale universe, filled with galaxies, stars, gas, and dark matter. From
+                            far away, a black hole is just one player in a huge cosmic web.</p>
+                    </div>
+                    <div class="journey-step" data-step="galaxy">
+                        <h3>2. Galaxy</h3>
+                        <p>Zoom into a galaxy like the Milky Way. At its center sits a supermassive black hole,
+                            surrounded by stars and orbiting gas clouds.</p>
+                    </div>
+                    <div class="journey-step" data-step="dying-star">
+                        <h3>3. Dying Star</h3>
+                        <p>Massive stars burn through their fuel quickly. When their cores collapse, they can create
+                            neutron stars or black holes.</p>
+                    </div>
+                    <div class="journey-step" data-step="supernova">
+                        <h3>4. Supernova</h3>
+                        <p>A powerful stellar explosion throws outer layers into space. The collapsed core can become a
+                            stellar-mass black hole.</p>
+                    </div>
+                    <div class="journey-step" data-step="formation">
+                        <h3>5. Black Hole Formation</h3>
+                        <p>Gravity overwhelms all known forces. The collapsing core shrinks inside its own event horizon
+                            and forms a black hole.</p>
+                    </div>
+                    <div class="journey-step" data-step="horizon">
+                        <h3>6. Event Horizon</h3>
+                        <p>The point of no return. Light cannot escape once it crosses this boundary. Time and space
+                            behave very differently here.</p>
+                    </div>
+                    <div class="journey-step" data-step="singularity">
+                        <h3>7. Singularity</h3>
+                        <p>According to classical general relativity, matter collapses to an infinitely dense point.
+                            Quantum gravity is needed to truly understand this region.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="lesson">
+            <div style="width: 100%;">
+                <h2 class="center-title">Black Hole Physics</h2>
+                <div class="interactive-section">
+                    <h3 class="subhead">Key Metrics</h3>
+                    <div class="stat-row">
+                        <div class="stat-box">
+                            <div class="stat-number">299,792 km/s</div>
+                            <div class="stat-label">Speed of light</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">\(r_s = \frac{2GM}{c^2}\)</div>
+                            <div class="stat-label">Schwarzschild radius</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">10⁶–10¹⁰ M☉</div>
+                            <div class="stat-label">Typical SMBH mass</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="card" data-qa="hawking">
+                        <h3>Hawking Radiation</h3>
+                        <p>Quantum effects near the horizon can produce faint radiation, making black holes slowly lose mass over vast timescales.</p>
+                    </div>
+                    <div class="card" data-qa="lensing">
+                        <h3>Gravitational Lensing</h3>
+                        <p>Strong gravity bends light paths, making black holes act like cosmic magnifying glasses.</p>
+                    </div>
+                    <div class="card" data-qa="time">
+                        <h3>Time Dilation</h3>
+                        <p>Near a black hole, time passes differently due to extreme gravity and relativistic speeds.</p>
+                    </div>
+                    <div class="card" data-qa="jets">
+                        <h3>Relativistic Jets</h3>
+                        <p>Some black holes launch jets of particles near light-speed, powered by magnetic fields and accretion.</p>
+                    </div>
+                    <div class="card" data-qa="spag">
+                        <h3>Spaghettification</h3>
+                        <p>Tidal forces stretch objects into long strands—the closer you get, the stronger the gradient.</p>
+                    </div>
+                    <div class="card" data-qa="paradox">
+                        <h3>Information Paradox</h3>
+                        <p>A deep puzzle: what happens to information that falls in? Modern ideas explore holography and quantum gravity.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p><strong>Event Horizon Lab</strong> — 3D + 360° learning experience</p>
+            <p>Built with Three.js + WebGL + Web Audio (optional)</p>
+            <p class="team-credit">Made for students and curious minds. Use, remix, and learn.</p>
+        </footer>
+    </main>
+
+    <aside class="ask-drawer" id="askDrawer" aria-hidden="true">
+        <div class="ask-header">
+            <div class="ask-title">Ask the Universe</div>
+            <button class="icon-btn" id="askCloseBtn" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="ask-chips" id="askChips"></div>
+        <div class="ask-messages" id="askMessages" role="log" aria-live="polite"></div>
+        <form class="ask-input" id="askForm">
+            <input id="askText" type="text" placeholder="Ask: What is an event horizon?" autocomplete="off" />
+            <button class="pill small" type="submit">Send</button>
+        </form>
+        <div class="ask-footer">
+            Answers are offline and educational (no external API calls).
+        </div>
+    </aside>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <script src="./js/spaceKnowledge.js"></script>
+    <script src="./js/assistant.js"></script>
+    <script src="./js/blackhole3d.js"></script>
+    <script src="./js/game.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+
+</html>
